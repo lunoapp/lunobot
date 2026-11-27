@@ -73,6 +73,7 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
         libxshmfence1 \
         ca-certificates \
         curl \
+        ffmpeg \
         git \
         tini \
         unzip \
@@ -84,6 +85,12 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
 # Chromium path for agent-browser / Playwright consumers
 ENV AGENT_BROWSER_EXECUTABLE_PATH=/usr/bin/chromium
 ENV PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium
+# HyperFrames (the social repo's renderer, run through npx) launches this
+# Chromium and encodes its frames with the ffmpeg installed above; without the
+# path it downloads its own browser on every fresh container. The bot sends no
+# usage data.
+ENV PRODUCER_HEADLESS_SHELL_PATH=/usr/bin/chromium
+ENV HYPERFRAMES_NO_TELEMETRY=1
 # Belt-and-braces: prevent Playwright's postinstall from downloading its own
 # ~300MB Chromium. We've already installed the system one above.
 ENV PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
