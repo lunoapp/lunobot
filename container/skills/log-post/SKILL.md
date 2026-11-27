@@ -70,7 +70,6 @@ This gives you the valid field names and SingleSelect options. **Never guess fie
 | Nr      | number         | Sequential topic number              |
 | Säule   | singleSelect   | Content pillar (see options from API)|
 | Thema   | singleLineText | Short title (2-5 words)              |
-| Status  | singleSelect   | Idee, Entwurf, Bereit, Live          |
 
 ### Known fields — Posts (as of 2026-04-08, for orientation only)
 
@@ -116,10 +115,10 @@ POSTS_URL="https://hub.hiluno.com/api/table/tblgkzS2CqdPZSX7Ary"
 If no complete input is given, ask step by step:
 
 1. **Thema?** — Gibt es das Thema schon? (Suche in Themen-Tabelle) Oder neues Thema anlegen?
-   - Für neues Thema: Säule, Thema-Titel, Status
+   - Für neues Thema: Säule, Thema-Titel. Themen haben keinen Status; Ideen liegen im Ideen-Pool, nicht hier.
 2. **Format?** — Carousel, Reel, Story, Single
 3. **Plattform?** — Instagram oder LinkedIn
-4. **Caption?** — Post-Text (oder „noch keine" für Ideen). Entfällt bei Stories.
+4. **Caption?** — Post-Text (oder „noch keine"). Entfällt bei Stories.
 5. **Status?** — Offen, Bereit, oder Live
 6. **Google Drive?** — URL zum Asset (oder „offen")
 7. **Link?** — URL wenn veröffentlicht (oder leer)
@@ -177,8 +176,7 @@ body = {
         "fields": {
             "Nr": 17,
             "S\u00e4ule": "Origin Story",
-            "Thema": "Beispiel-Thema",
-            "Status": "Idee"
+            "Thema": "Beispiel-Thema"
         }
     }]
 }
